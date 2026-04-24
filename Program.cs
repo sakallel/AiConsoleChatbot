@@ -72,10 +72,23 @@ while (true)
         prompt.AppendLine($"{msg.Role}: {msg.Text}");
     }
     // Appel IA avec contexte complet
-    var response = await chatClient.GetResponseAsync(prompt.ToString());
+    //var response = await chatClient.GetResponseAsync(prompt.ToString());
 
-    // Ajouter réponse IA
-    history.Add(new ChatMessage(ChatRole.Assistant, response.Text));
+    //// Ajouter réponse IA
+    //history.Add(new ChatMessage(ChatRole.Assistant, response.Text));
 
-    Console.WriteLine($"IA : {response.Text}");
+    //Console.WriteLine($"IA : {response.Text}");
+
+    //IA : réponse qui s’affiche progressivement...
+    var fullResponse = new StringBuilder();
+
+    await foreach (var update in chatClient.GetStreamingResponseAsync(prompt.ToString()))
+    {
+        Console.Write(update.Text);
+        fullResponse.Append(update.Text);
+    }
+
+    Console.WriteLine();
+
+    history.Add(new ChatMessage(ChatRole.Assistant, fullResponse.ToString()));
 }
