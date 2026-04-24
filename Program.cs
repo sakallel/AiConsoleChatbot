@@ -43,6 +43,8 @@ var chatClient = new OllamaApiClient("http://localhost:11434", "llama3.2:1b");
 
 var history = new List<ChatMessage>();
 
+const int MaxHistoryMessages = 10;
+
 while (true)
 {
     Console.Write("Vous : ");
@@ -91,4 +93,11 @@ while (true)
     Console.WriteLine();
 
     history.Add(new ChatMessage(ChatRole.Assistant, fullResponse.ToString()));
+
+    if (history.Count > MaxHistoryMessages)
+    {
+        history = history
+            .TakeLast(MaxHistoryMessages)
+            .ToList();
+    }
 }
