@@ -1,0 +1,55 @@
+Étape 1 — Mémoire conversationnelle
+
+Aujourd’hui ton chatbot répond à chaque question sans contexte.
+On va ajouter un historique pour qu’il comprenne les questions suivantes.
+
+Exemple :
+
+Moi : Je m'appelle Sami
+IA : Bonjour Sami
+Moi : Comment je m'appelle ?
+IA : Tu t'appelles Sami
+Étape 2 — System Prompt
+
+On donne un rôle au chatbot :
+
+Tu es un assistant expert .NET, C#, architecture clean, IA et entretien technique.
+Réponds de manière courte, claire, avec exemples.
+Étape 3 — Commandes internes
+
+Ajouter des commandes utiles :
+
+/exit     quitter
+/clear    vider la mémoire
+/history  afficher l’historique
+/help     afficher l’aide
+Étape 4 — Streaming de réponse
+
+Au lieu d’attendre toute la réponse, l’IA écrit progressivement comme ChatGPT.
+
+Étape 5 — Mini architecture propre
+
+Séparer :
+
+Program.cs
+ChatbotService.cs
+ChatbotOptions.cs
+
+Ça devient plus pro pour entretien.
+
+Étape 6 — API ASP.NET Core
+
+Transformer le console chatbot en API :
+
+POST /api/chat
+
+Puis tester avec Swagger.
+
+Étape 7 — RAG simple
+
+Faire répondre le chatbot à partir de tes propres fichiers :
+
+CV
+PDF
+README
+docs techniques
